@@ -1,0 +1,5 @@
+window.ENV = {
+    AUTH_API: "https://uat.mnserviceproviders.com/api/users",
+    ENVIRONMENT: "development",
+
+};

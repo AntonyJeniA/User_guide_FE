@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional User Guide System</title>
+
+    <!-- Design Tokens -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=1.2">
+
+    <meta name="description" content="A premium user guide management system with interactive progress tracking.">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar: Guide Selection -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="material-icons logo-icon">auto_stories</span>
+                    <h1>SYSTEM GUIDES</h1>
+                </div>
+                <div class="search-area">
+                    <span class="material-icons search-icon">search</span>
+                    <input type="text" placeholder="Search objectives..." id="guide-search">
+                </div>
+            </div>
+
+            <div class="sidebar-list-container">
+                <div class="guide-list" id="guide-list">
+                    <!-- Data populated via app.js -->
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-mask" onclick="app.toggleSidebar()"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-view">
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button class="nav-toggle-btn">
+                        ☰
+                    </button>
+                    <div class="path-tracker">
+                        <span class="material-icons">room</span>
+                        <div class="path-details">
+                            <span class="path-root">Main Application</span>
+                            <span class="path-separator">/</span>
+                            <strong id="current-guide-name">Workflow Canvas</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <div class="nav-actions">
+                        <span class="material-icons nav-action-icon">notifications_none</span>
+                        <span class="material-icons nav-action-icon" style="cursor: pointer;" onclick="window.adminApp && window.adminApp.toggleAdminView();" title="Admin Control Panel">settings</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-info">
+                            <span class="user-name">Antigravity Developer</span>
+                            <span class="user-role">System Admin</span>
+                        </div>
+                        <img src="https://i.pravatar.cc/150?img=32" alt="Avatar" class="user-avatar">
+                    </div>
+                    <div class="hud-toggle-container" id="hud-toggle-ui" style="display: none;">
+                        <span id="hud-step-badge" class="step-badge">1/1</span>
+                        <span class="hud-toggle-label">Progress</span>
+                        <label class="switch">
+                            <input type="checkbox" id="onboarding-hud-switch" onchange="app.toggleHUD(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-view">
+                <!-- Ticket Form -->
+                <div id="form-ticket" class="form-container hidden">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <span class="material-icons">confirmation_number</span>
+                            <div>
+                                <h2>Create New Ticket</h2>
+                                <p>Fill in the details below to log a new task</p>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group" id="group-company">
+                                <label>Company Name *</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="ticket-company" placeholder="Search Company...">
+                                    <span class="material-icons icon-right">search</span>
+                                </div>
+                            </div>
+                            <div class="form-group" id="group-project">
+                                <label>Project *</label>
+                                <select id="ticket-project">
+                                    <option value="">Select Project</option>
+                                    <option>MN Service Providers</option>
+                                    <option>Purta Net</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width" id="group-name">
+                                <label>Task Name *</label>
+                                <input type="text" id="ticket-name" placeholder="Enter Task Name">
+                            </div>
+                            <div class="form-group" id="group-contact">
+                                <label>Contact Name *</label>
+                                <input type="text" id="ticket-contact" placeholder="Contact Person">
+                            </div>
+                            <div class="form-group" id="id-priority">
+                                <label>Priority *</label>
+                                <select id="ticket-priority">
+                                    <option value="">Select Priority</option>
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="group-duration">
+                                <label>Expected Duration *</label>
+                                <input type="text" id="ticket-duration" placeholder="e.g. 2 Hours">
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <button class="btn-cancel" onclick="app.endWorkflow()">CLOSE</button>
+                            <button class="btn-save" onclick="app.finishGuide()">SAVE TICKET</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Log Form -->
+                <div id="form-daily" class="form-container hidden">
+                    <div class="form-card">
+                        <div class="form-header" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <span class="material-icons">assignment</span>
+                            <div>
+                                <h2>Daily Log Submission</h2>
+                                <p>Report your daily activities and next day plan</p>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Supervisor *</label>
+                                <select id="daily-supervisor">
+                                    <option value="">Select Supervisor</option>
+                                    <option>Mr. John Doe</option>
+                                    <option>Ms. Jane Smith</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Project *</label>
+                                <select id="daily-project">
+                                    <option value="">Select Project</option>
+                                    <option>User Guide System</option>
+                                    <option>Billing App</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Worktype *</label>
+                                <select id="daily-worktype">
+                                    <option value="">Select Worktype</option>
+                                    <option>Development</option>
+                                    <option>Testing</option>
+                                    <option>Bug Fix</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>My Work Today *</label>
+                                <textarea id="daily-mywork" placeholder="Describe what you worked on today..." rows="3"
+                                    style="width: 100%; border-radius: 8px; padding: 12px; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; resize: vertical;"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Next Day Plan *</label>
+                                <textarea id="daily-nextplan" placeholder="What are your goals for tomorrow?" rows="3"
+                                    style="width: 100%; border-radius: 8px; padding: 12px; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; resize: vertical;"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <button class="btn-cancel" onclick="app.endWorkflow()">CLOSE</button>
+                            <button class="btn-save" id="daily-start-btn" onclick="app.finishGuide()"
+                                style="background: linear-gradient(135deg, #10b981, #059669);">SUBMIT LOG</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="welcome-content">
+                        <span class="material-icons pulse-icon">auto_stories</span>
+                        <h2>Welcome to User Guide System</h2>
+                        <p>Please select an objective from the sidebar to start the interactive walkthrough.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Right Side Onboarding Rails -->
+    <div id="activity-menu" class="activity-menu hidden">
+        <div class="activity-header" onclick="app.toggleActivityList()"
+            style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="material-icons" style="font-size: 16px; color: var(--secondary)">auto_graph</span>
+                <h3>ONBOARDING PROGRESS</h3>
+            </div>
+            <span id="activity-toggle-icon" class="material-icons" style="font-size: 20px;">expand_more</span>
+        </div>
+
+        <div class="activity-container">
+            <!-- Vertical Progress Rail -->
+            <div class="sidebar-progress-rail">
+                <div id="sidebar-progress" class="sidebar-progress-track"></div>
+            </div>
+
+            <div class="activity-steps" id="activity-steps">
+                <!-- Activities populated here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Onboarding Step Overlay (Coach Marks) -->
+    <div id="guide-overlay" class="guide-overlay hidden">
+        <div id="guide-hand" class="guide-hand"><span class="material-icons">touch_app</span></div>
+        <div id="guide-spotlight" class="guide-spotlight"></div>
+        <div id="guide-popover" class="guide-popover">
+            <div class="popover-content">
+                <h3 id="popover-title">Step Title</h3>
+                <p id="popover-desc">Step description goes here.</p>
+                <div class="popover-actions">
+                    <button id="btn-skip" class="btn-skip" onclick="app.skipOnboarding()">SKIP (Esc)</button>
+                    <button id="btn-next" class="btn-next-step" onclick="app.nextStep()">NEXT (Enter) <span
+                            class="material-icons">arrow_forward</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast-container">
+        <div class="toast-icon">
+            <span class="material-icons" style="font-size: 16px">check</span>
+        </div>
+        <div id="toast-message" style="font-size: 14px; font-weight: 500;">Workflow Completed Successfully!</div>
+    </div>
+
+    <!-- Core Logic -->
+    <script src="js/app.js?v=2.1"></script>
+    <script src="js/admin.js?v=3.0"></script>
+</body>
+
+</html>
